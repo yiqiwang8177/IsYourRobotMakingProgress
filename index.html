@@ -1,8 +1,195 @@
-<!DOCTYPE html>
-<html>
+<script src="http://www.google.com/jsapi" type="text/javascript"></script>
+<script type="text/javascript">google.load("jquery", "1.3.2");</script>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap"
+      rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="./resources/style.css" media="screen"/>
+
+<html lang="en">
 <head>
-    <title>Is Your Robot Making Progress?</title>
+  	<title>Is Your Robot Making Progress? Online Progress Monitoring via Spatial Histogram Enables Efficient Reinforcement Learning</title>
+      <!-- Facebook automatically scrapes this. Go to https://developers.facebook.com/tools/debug/
+          if you update and want to force Facebook to re-scrape. -->
+  	<meta property="og:image" content="Path to my teaser.jpg"/>
+  	<meta property="og:title" content="Latent Policy Steering with Embodiment-Agnostic Pretrained World Models" />
+  	<meta property="og:description" content="Paper description." />
+    <!-- Twitter automatically scrapes this. Go to https://cards-dev.twitter.com/validator?
+        if you update and want to force Twitter to re-scrape. -->
+    <meta property="twitter:card"          content="summary" />
+    <meta property="twitter:title"         content="Creative and Descriptive Paper Title." />
+    <meta property="twitter:description"   content="Paper description." />
+    <meta property="twitter:image"         content="Path to my teaser.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Add your Google Analytics tag here -->
+    <script async
+            src="https://www.googletagmanager.com/gtag/js?id=UA-97476543-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'UA-97476543-1');
+    </script>
+
 </head>
+
 <body>
+<div class="container">
+    <div class="title">
+        Is Your Robot Making Progress? Online Progress Monitoring via Spatial Histogram Enables Efficient Reinforcement Learning
+    </div>
+
+    <div class="venue">
+        Under-review, 2027
+    </div>
+
+    <br><br>
+
+    <div class="author">
+        <a href="https://yiqiwang8177.github.io/">Yiqi Wang</a><sup>1</sup>
+    </div>
+    <div class="author">
+        <a href="https://mrinal.verghese.org/">Mrinal Verghese</a><sup>1</sup>
+    </div>
+    <div class="author">
+        <a href="https://www.cs.cmu.edu/~schneide/">Jeff Schneider</a><sup>1</sup>
+    </div>
+
+    <br><br>
+
+    <div class="affiliation"><sup>1&nbsp;</sup>Carnegie Mellon University</div>
+
+    <br><br>
+
+    <div class="links"><a href="https://arxiv.org/">[Paper]</a></div> -->
+    <!-- <div class="links"><a href="?">[Presentation]</a></div> -->
+    <div class="links"><a href="https://github.com/">[Code]</a></div> -->
+
+    <br><br>
+
+    <img style="width: 80%;" src="./resources/figure1_updated.png" alt="Teaser figure."/>
+    <br>
+    <p style="width: 80%;">
+        We present a spatial-histogram representation that captures state changes over time, enabling task-progress monitoring for efficient online RL. Specifically, 
+        <strong>a</strong>: the negative histogram-to-goal difference provides a robust progress signal, serving as both a dense reward that penalizes unproductive interactions and an early-termination criterion for failed episodes, thereby improving interaction throughput; and
+        <strong>b</strong>: each ongoing episode retrieves a goal histogram from &Omega;<sub>goal, while the latest histogram is obtained by updating the cumulative token counts from the latest observation.
+    
+    <br><br>
+    <hr>
+
+    <h1>Abstract</h1>
+    <p style="width: 80%;">
+        Online Reinforcement Learning (RL) can improve pretrained robot policies through real-world interactions, but its sample inefficiency remains a major barrier to deployment. We propose online progress monitoring to improve the interaction efficiency of RL by assessing each rollout's progress toward task completion. We employ two complementary mechanisms: early termination of unproductive episodes and progress-based dense rewards that penalize insufficient progress. At its core is an efficient spatial-histogram representation that captures the evolving state distributions over time. By training an AutoEncoder with a discrete bottleneck, cumulative token counts across spatial dimensions and time form a histogram, capturing temporal progress without losing spatial information. When a goal histogram is retrieved for each online rollout, the distance to the goal can be used to measure task progress. Across three simulated manipulation tasks, our method outperforms an RL baseline without progress monitoring in terms of efficiency and performance. Further, we demonstrate that early termination via progress estimation significantly contributes to the performance gain of RL finetuning, whereas progress estimation as dense rewards only results in a moderate gain. With our findings, we hope to create new opportunities for RL finetuning and make reliable robot performance more cost-effective.
+    </p>
+
+    <br><br>
+    <hr>
+    
+    <h1>Progress Estimation from Different Metrics</h1>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/Vsh9A2d0xEk?si=bOZefx9imPEOXv_C" frameBorder="0"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+    <br><br>
+    <p style="width: 80%;">
+    Progress/reward from different metrics: <span style="color: lightgreen;"><strong>timerewarder</strong></span>, <span style="color: red;"><strong>robometer</strong></span>, and our <span style="color: orange;"><strong>spatial_histogram</strong></span>.
+    </p>
+    <br>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/8K1ug_hW7X0?si=sQVYX3N4ijBU0tDQ" frameBorder="0"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+    <br><br>
+    <p style="width: 80%;">
+    Spatial histogram provides informative and robust progress/reward estimation when the robot fails and performs randomly in OOD situations.
+    </p>
+    <br><br>
+    <hr>
+
+    <h1>Embodiment-Agnostic VS. -Dependent Pretrained Models</h1>
+    
+    <p style="width: 80%;">
+    We report the number of successes out of 20 trials in the real world, given 30-50 or 60-100 demonstrations on the target embodiment. We considers the following baselines:<br>
+    <strong>BC</strong>: a diffusion policy learned from scratch via behavior cloning on the target-embodiment dataset.<br>
+    <strong>LPS*</strong>: Our proposed method without pretraining the WM. It leverages the BC baseline as its base policy.<br>
+    <strong><a href="https://arxiv.org/abs/2409.20537">HPT</a></strong>: A policy pretrained on 20+ embodiments and finetuned on the target-embodiment dataset, including embodiment-specific action head and the low-level encoder. <br>
+    <strong>LPS-mix*</strong>: Our proposed method with an embodiment-agnostic pretrained WM. The pretrain mixtures includes 7 different embodiments (6 simulated/real-world robots and human videos from play). It leverages the BC baseline as its base policy.<br>
+    </p>
+    <br>
+    <img style="width: 65%;" src="./resources/table1.jpg"
+         alt="table1 figure"/>
+    <br><br>
+    <p style="width: 80%;">
+    Thanks to the <strong>embodiment-agnostic pretrained WM</strong>, LPS-mix* has significantly improved the base policy (BC) performance across tasks. 
+    Although HPT was pretrained on a large-scale dataset with more than 20 embodiments, such an <strong>embodiment-dependent pretrained policy</strong> performs poorly given a small amount of target-embodiment data for finetuning.
+    </p>
+    <br>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/ARhSisDpX20?si=bWstyHbJ7a0KBSJ-" frameBorder="0"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+    <br>
+    <br>
+    <hr>
+
+    <h1>Progress Monitoring Makes Robot RL Efficient</h1>
+
+    <img style="width: 60%;" src="./resources/3tasks.png"
+         alt="Results figure"/>
+
+    <br><br>
+    <p style="width: 80%;">
+        The high-quality progress estimation via <span style="color: orange;"><strong>spatial histogram</strong></span> makes learning more efficient and achieves better performance, compared to the baseline without any monitoring (<span style="color: gray;"><strong>vanilla</strong></span>). We found the progress estimates from <span style="color: lightgreen;"><strong>timerewarder</strong></span> and <span style="color: red;"><strong>robometer</strong></span> are noisy and unreliable, when the robot is in out-of-distribution scenarios. Therefore, progress monitoring for them could result in poor performance after RL finetuning.
+    </p>
+    <br>
+    <hr>
+
+    <h1>Ablation</h1>
+
+    <img style="width: 60%;" src="./resources/ablation.png"
+         alt="Ablation figure"/>
+
+    <br><br>
+    <p style="width: 80%;">
+        We found <strong>actively terminating unproductive episodes</strong> during RL finetuning <strong>contributes to the greatest improvement</strong>, which verifies our hypothesis that <strong>online progress monitoring allows RL to enjoy higher throughput, which results in better performance</strong>.
+    </p>
+    <br>
+    <hr>
+
+    <!-- <h1>Paper</h1>
+    <div class="paper-thumbnail">
+        <a href="https://arxiv.org">
+            <img class="layered-paper-big" width="100%" src="./resources/paper.jpg" alt="Paper thumbnail"/>
+        </a>
+    </div> -->
+    <!-- <div class="paper-info">
+        <h3>Is Your Robot Making Progress? Online Progress Monitoring via Spatial Histogram Enables Efficient Reinforcement Learning</h3>
+        <p>Yiqi Wang, Mrinal Verghese, Jeff Schneider</p>
+        <p>Under review.</p>
+        <pre><code>@article{wang2026latent,
+    title = {Is Your Robot Making Progress? Online Progress Monitoring via Spatial Histogram Enables Efficient Reinforcement Learning},
+    author = {Wang, Yiqi and Verghese, Mrinal and Schneider, Jeff},
+    journal={arXiv preprint arXiv:2507.13340},
+    year = {2025},
+}</code></pre>
+    </div> -->
+
+    <br><br>
+    <hr>
+
+    <h1>Acknowledgements</h1>
+    <p style="width: 80%;">
+        This template was originally made by <a href="http://web.mit.edu/phillipi/">Phillip Isola</a> and <a href="http://richzhang.github.io/">Richard Zhang</a> for a <a href="http://richzhang.github.io/colorization/">colorful project</a>, and inherits the modifications made by <a href="https://github.com/jasonyzhang/webpage-template">Jason Zhang</a>.
+        The code can be found <a href="https://github.com/elliottwu/webpage-template">here</a>.
+    </p>
+
+    <br><br>
+</div>
+
 </body>
+
 </html>
