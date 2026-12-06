@@ -86,31 +86,6 @@
     <br><br>
     <hr>
     
-    <h1>Progress Estimation from Different Metrics</h1>
-    <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/Vsh9A2d0xEk?si=bOZefx9imPEOXv_C" frameBorder="0"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-    </div>
-    <br><br>
-    <p style="width: 80%;">
-    Progress/reward from different metrics: <span style="color: lightgreen;"><strong>timerewarder</strong></span>, <span style="color: red;"><strong>robometer</strong></span>, and our <span style="color: orange;"><strong>spatial_histogram</strong></span>.
-    </p>
-    <br>
-    <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/8K1ug_hW7X0?si=sQVYX3N4ijBU0tDQ" frameBorder="0"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-    </div>
-    <br><br>
-    <p style="width: 80%;">
-    Spatial histogram provides informative and robust progress/reward estimation when the robot fails and performs randomly in OOD situations.
-    Since <span style="color: orange;"><strong>spatial histogram</strong></span> is constructed from discrete tokens, random behaviors during online RL will consistently make the histogram pattern deviate from the goal histogram, resulting in a monotonic decrease in progress, which can be captured by early termination (high throughput) and dense rewards (penalizing unproductive behavior) in Figure1.
-    </p>
-    <br><br>
-    <hr>
-
-
     <h1>Progress Monitoring Makes Robot RL Efficient</h1>
 
     <!-- flex-grow = image aspect ratio (width/height), so both images render at the same height -->
@@ -136,6 +111,31 @@
         <strong>Right:</strong> We found <strong>actively terminating unproductive episodes</strong> during RL finetuning <strong>contributes to the greatest improvement</strong>, which verifies our hypothesis that <strong>online progress monitoring allows RL to enjoy higher throughput, which results in better performance</strong>.
     </p>
     <br>
+    <hr>
+
+
+    <h1>Progress Estimation from Different Metrics</h1>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/Vsh9A2d0xEk?si=bOZefx9imPEOXv_C" frameBorder="0"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+    <br><br>
+    <p style="width: 80%;">
+    Progress/reward from different metrics: <span style="color: lightgreen;"><strong>timerewarder</strong></span>, <span style="color: red;"><strong>robometer</strong></span>, and our <span style="color: orange;"><strong>spatial_histogram</strong></span>.
+    </p>
+    <br>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/8K1ug_hW7X0?si=sQVYX3N4ijBU0tDQ" frameBorder="0"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+    <br><br>
+    <p style="width: 80%;">
+    <span style="color: orange;"><strong>Spatial histogram</strong></span> provides <strong>informative and robust</strong> progress/reward estimation when the robot fails and performs randomly in OOD situations.
+    Since <span style="color: orange;"><strong>spatial histogram</strong></span> is constructed from discrete tokens, random behaviors during online RL will consistently make the histogram pattern deviate from the goal histogram, resulting in a monotonic decrease in progress, which can be captured by early termination (high throughput) and dense rewards (penalizing unproductive behavior) in Figure1.
+    </p>
+    <br><br>
     <hr>
 
     <!-- <h1>Paper</h1>
