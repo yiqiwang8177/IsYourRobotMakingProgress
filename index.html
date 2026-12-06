@@ -62,9 +62,9 @@
 
     <br><br>
 
-    <div class="links"><a href="https://arxiv.org/">[Paper]</a></div> -->
+    <!-- <div class="links"><a href="https://arxiv.org/">[Paper]</a></div> --> -->
     <!-- <div class="links"><a href="?">[Presentation]</a></div> -->
-    <div class="links"><a href="https://github.com/">[Code]</a></div> -->
+    <!-- <div class="links"><a href="https://github.com/">[Code]</a></div> --> -->
 
     <br><br>
 
@@ -72,8 +72,8 @@
     <br>
     <p style="width: 80%;">
         We present a spatial-histogram representation that captures state changes over time, enabling task-progress monitoring for efficient online RL. Specifically, 
-        <strong>a</strong>: the negative histogram-to-goal difference provides a robust progress signal, serving as both a dense reward that penalizes unproductive interactions and an early-termination criterion for failed episodes, thereby improving interaction throughput; and
-        <strong>b</strong>: each ongoing episode retrieves a goal histogram from &Omega;<sub>goal, while the latest histogram is obtained by updating the cumulative token counts from the latest observation.
+        <strong>a)</strong>: the negative histogram-to-goal difference provides a robust progress signal, serving as both a dense reward that penalizes unproductive interactions and an early-termination criterion for failed episodes, thereby improving interaction throughput; and
+        <strong>b)</strong>: each ongoing episode retrieves a goal histogram from &Omega;<sub>goal</sub>, while the latest histogram is obtained by updating the cumulative token counts from the latest observation.
     
     <br><br>
     <hr>
@@ -105,6 +105,7 @@
     <br><br>
     <p style="width: 80%;">
     Spatial histogram provides informative and robust progress/reward estimation when the robot fails and performs randomly in OOD situations.
+    Since <span style="color: orange;"><strong>spatial histogram</strong></span> is constructed from discrete tokens, random behaviors during online RL will consistently make the histogram pattern deviate from the goal histogram, resulting in a monotonic decrease in progress, which can be captured by early termination (high throughput) and dense rewards (penalizing unproductive behavior) in Figure1.
     </p>
     <br><br>
     <hr>
@@ -112,24 +113,27 @@
 
     <h1>Progress Monitoring Makes Robot RL Efficient</h1>
 
-    <img style="width: 60%;" src="./resources/3tasks.png"
-         alt="Results figure"/>
+    <!-- flex-grow = image aspect ratio (width/height), so both images render at the same height -->
+    <style>
+        .figure-row { display: flex; align-items: flex-start; gap: 1.5%; width: 95%; margin: 0 auto; }
+        .figure-row img { flex-shrink: 1; flex-basis: 0; min-width: 0; height: auto; }
+        @media (max-width: 700px) {
+            .figure-row { flex-direction: column; align-items: center; gap: 16px; }
+            .figure-row img { width: 100%; flex: none; }
+        }
+    </style>
+    <div class="figure-row">
+        <img style="flex-grow: 3.75;" src="./resources/3tasks.png"
+             alt="Results figure"/>
+        <img style="flex-grow: 2.143;" src="./resources/ablation.png"
+             alt="Ablation figure"/>
+    </div>
 
     <br><br>
     <p style="width: 80%;">
-        The high-quality progress estimation via <span style="color: orange;"><strong>spatial histogram</strong></span> makes learning more efficient and achieves better performance, compared to the baseline without any monitoring (<span style="color: gray;"><strong>vanilla</strong></span>). We found the progress estimates from <span style="color: lightgreen;"><strong>timerewarder</strong></span> and <span style="color: red;"><strong>robometer</strong></span> are noisy and unreliable, when the robot is in out-of-distribution scenarios. Therefore, progress monitoring for them could result in poor performance after RL finetuning.
-    </p>
-    <br>
-    <hr>
-
-    <h1>Ablation</h1>
-
-    <img style="width: 60%;" src="./resources/ablation.png"
-         alt="Ablation figure"/>
-
-    <br><br>
-    <p style="width: 80%;">
-        We found <strong>actively terminating unproductive episodes</strong> during RL finetuning <strong>contributes to the greatest improvement</strong>, which verifies our hypothesis that <strong>online progress monitoring allows RL to enjoy higher throughput, which results in better performance</strong>.
+        <strong>Left:</strong> The high-quality progress estimation via <span style="color: orange;"><strong>spatial histogram</strong></span> makes learning more efficient and achieves better performance, compared to the baseline without any monitoring (<span style="color: gray;"><strong>vanilla</strong></span>). We found the progress estimates from <span style="color: lightgreen;"><strong>timerewarder</strong></span> and <span style="color: red;"><strong>robometer</strong></span> are noisy and unreliable, when the robot is in out-of-distribution scenarios. Therefore, progress monitoring for them could result in poor performance after RL finetuning.
+        <br><br>
+        <strong>Right:</strong> We found <strong>actively terminating unproductive episodes</strong> during RL finetuning <strong>contributes to the greatest improvement</strong>, which verifies our hypothesis that <strong>online progress monitoring allows RL to enjoy higher throughput, which results in better performance</strong>.
     </p>
     <br>
     <hr>
