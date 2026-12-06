@@ -109,32 +109,6 @@
     <br><br>
     <hr>
 
-    <h1>Embodiment-Agnostic VS. -Dependent Pretrained Models</h1>
-    
-    <p style="width: 80%;">
-    We report the number of successes out of 20 trials in the real world, given 30-50 or 60-100 demonstrations on the target embodiment. We considers the following baselines:<br>
-    <strong>BC</strong>: a diffusion policy learned from scratch via behavior cloning on the target-embodiment dataset.<br>
-    <strong>LPS*</strong>: Our proposed method without pretraining the WM. It leverages the BC baseline as its base policy.<br>
-    <strong><a href="https://arxiv.org/abs/2409.20537">HPT</a></strong>: A policy pretrained on 20+ embodiments and finetuned on the target-embodiment dataset, including embodiment-specific action head and the low-level encoder. <br>
-    <strong>LPS-mix*</strong>: Our proposed method with an embodiment-agnostic pretrained WM. The pretrain mixtures includes 7 different embodiments (6 simulated/real-world robots and human videos from play). It leverages the BC baseline as its base policy.<br>
-    </p>
-    <br>
-    <img style="width: 65%;" src="./resources/table1.jpg"
-         alt="table1 figure"/>
-    <br><br>
-    <p style="width: 80%;">
-    Thanks to the <strong>embodiment-agnostic pretrained WM</strong>, LPS-mix* has significantly improved the base policy (BC) performance across tasks. 
-    Although HPT was pretrained on a large-scale dataset with more than 20 embodiments, such an <strong>embodiment-dependent pretrained policy</strong> performs poorly given a small amount of target-embodiment data for finetuning.
-    </p>
-    <br>
-    <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/ARhSisDpX20?si=bWstyHbJ7a0KBSJ-" frameBorder="0"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-    </div>
-    <br>
-    <br>
-    <hr>
 
     <h1>Progress Monitoring Makes Robot RL Efficient</h1>
 
