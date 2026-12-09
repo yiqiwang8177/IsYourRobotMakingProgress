@@ -132,7 +132,7 @@
     </div>
     <br><br>
     <p style="width: 80%;">
-    A robot successfully pickup the can but drop it in the wrong bin. Compared to other metrics, our <span style="color: orange;"><strong>spatial histogram</strong></span> provides <strong>informative and robust</strong> progress estimation when the robot is partially successful or performs randomly in OOD situations.
+    A robot successfully pickup the can but drop it in the wrong bin. Compared to other metrics, our <span style="color: orange;"><strong>spatial histogram</strong></span> provides <strong>informative and robust</strong> progress estimation: the progress stops increasing when the robot drops the can in the wrong bin, and monotonically decreasing after that.
     Since <span style="color: orange;"><strong>spatial histogram</strong></span> is constructed from discrete tokens, random behaviors during online RL will consistently make the histogram pattern deviate from the goal histogram, resulting in a monotonic decrease in progress, which can be captured by <strong>early termination</strong> (high throughput) and <strong>dense rewards</strong> (penalizing unproductive behavior) in Figure1.
     </p>
     <br><br>
