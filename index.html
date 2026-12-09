@@ -122,7 +122,7 @@
     </div>
     <br><br>
     <p style="width: 80%;">
-    Progress/reward from different metrics: <span style="color: lightgreen;"><strong>timerewarder</strong></span>, <span style="color: red;"><strong>robometer</strong></span>, and our <span style="color: orange;"><strong>spatial_histogram</strong></span>, on a successful episode.
+    Progress from different metrics: <span style="color: lightgreen;"><strong>timerewarder</strong></span>, <span style="color: red;"><strong>robometer</strong></span>, and our <span style="color: orange;"><strong>spatial_histogram</strong></span>, on a successful episode.
     </p>
     <br>
     <div class="video-container">
@@ -132,7 +132,7 @@
     </div>
     <br><br>
     <p style="width: 80%;">
-    A robot successfully pickup the can but drop it in the WRONG bin. Compared to other metrics, our<span style="color: orange;"><strong>spatial histogram</strong></span> provides <strong>informative and robust</strong> progress estimation when the robot is partially successful or performs randomly in OOD situations.
+    A robot successfully pickup the can but drop it in the wrong bin. Compared to other metrics, our <span style="color: orange;"><strong>spatial histogram</strong></span> provides <strong>informative and robust</strong> progress estimation when the robot is partially successful or performs randomly in OOD situations.
     Since <span style="color: orange;"><strong>spatial histogram</strong></span> is constructed from discrete tokens, random behaviors during online RL will consistently make the histogram pattern deviate from the goal histogram, resulting in a monotonic decrease in progress, which can be captured by <strong>early termination</strong> (high throughput) and <strong>dense rewards</strong> (penalizing unproductive behavior) in Figure1.
     </p>
     <br><br>
