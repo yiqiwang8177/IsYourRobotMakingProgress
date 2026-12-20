@@ -106,7 +106,9 @@
 
     <br><br>
     <p style="width: 80%;">
-        We conduct evaluations on three simulated tasks: Can, Square, Transport in Robomimic, with high-dimensional image observation and sparse rewards.
+        We conduct online RL finetuning across three simulated tasks: Can, Square, Transport in Robomimic, with high-dimensional image observation and sparse rewards. A diffusion policy is pretrained on expert offline episodes, and finetuned with online RL. We compare the effectiveness of progress monitoring (i.e., early termination via progress + progress-based dense rewards) under various baselines.
+        <span style="color: gray;"><strong>vanilla</strong></span> is the baseline without any progress monitoring.
+        <span style="color: lightgreen;"><strong>timerewarder</strong></span> deploys monitoring based on a learned progress estimator on the offline episodes, while <span style="color: red;"><strong>robometer</strong></span> uses an off-the-shelf progress estimator based on a VLM. Our <span style="color: orange;"><strong>spatial histogram</strong></span> leverages a pretrained tokenizer given the offline episodes. 
         <br><br>
         <strong>Left:</strong> The high-quality progress estimation via <span style="color: orange;"><strong>spatial histogram</strong></span> makes learning more efficient and achieves better performance, compared to the baseline without any monitoring (<span style="color: gray;"><strong>vanilla</strong></span>). We found the progress estimates from <span style="color: lightgreen;"><strong>timerewarder</strong></span> and <span style="color: red;"><strong>robometer</strong></span> are noisy and unreliable, when the robot is in out-of-distribution scenarios. Therefore, progress monitoring for them could result in poor performance after RL finetuning.
         <br><br>
