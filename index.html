@@ -112,7 +112,8 @@
         <br><br>
         <strong>Left:</strong> The high-quality progress estimation via <span style="color: orange;"><strong>spatial histogram</strong></span> makes learning more efficient and achieves better performance, compared to the baseline without any monitoring (<span style="color: gray;"><strong>vanilla</strong></span>). We found the progress estimates from <span style="color: lightgreen;"><strong>timerewarder</strong></span> and <span style="color: red;"><strong>robometer</strong></span> are noisy and unreliable, when the robot is in out-of-distribution scenarios. Therefore, progress monitoring for them could result in poor performance after RL finetuning.
         <br><br>
-        <strong>Right:</strong> We found <strong>actively terminating unproductive episodes</strong> during RL finetuning <strong>contributes to the greatest improvement</strong>, which verifies our hypothesis that <strong>online progress monitoring allows RL to enjoy higher throughput, which results in better performance</strong>.
+        <strong>Right:</strong> By ablating <span style="color: orange;"><strong>spatial histogram</strong></span> performance on progress-based early termination and dense rewards,
+        we found <strong>actively terminating unproductive episodes</strong> during RL finetuning <strong>contributes to the greatest improvement</strong>, which verifies our hypothesis that <strong>online progress monitoring allows RL to enjoy higher throughput, which results in better performance</strong>.
     </p>
     <br>
     <hr>
